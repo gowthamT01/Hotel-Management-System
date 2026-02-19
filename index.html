@@ -1,13 +1,268 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>hotel</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Stay Hotel</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f8f9fa;
+      color: #333;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      position: fixed;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .navbar nav a {
+      margin: 0 15px;
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .navbar nav a:hover {
+      color: #f4c10f;
+    }
+
+    .btn {
+      background: #f4c10f;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #e0ac0d;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1501117716987-c8e1ecb2109d') no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      top: 0;
+      left: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content h1 {
+      font-size: 55px;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 22px;
+      margin-bottom: 30px;
+    }
+
+    .hero-btn {
+      padding: 12px 25px;
+      background: #f4c10f;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .hero-btn:hover {
+      background: #e0ac0d;
+    }
+
+    /* ABOUT */
+    .about {
+      padding: 100px 60px;
+      text-align: center;
+      background: white;
+    }
+
+    .about h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 18px;
+      color: #555;
+    }
+
+    /* ROOMS */
+    .rooms {
+      padding: 100px 60px;
+      text-align: center;
+      background: #f8f9fa;
+    }
+
+    .rooms h2 {
+      font-size: 36px;
+      margin-bottom: 40px;
+    }
+
+    .room-cards {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      width: 300px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+      color: #222;
+    }
+
+    .card p {
+      color: #666;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #222;
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+      }
+
+      .hero-content h1 {
+        font-size: 35px;
+      }
+
+      .room-cards {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">Royal Stay</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Rooms</a>
+      <a href="#">Services</a>
+      <a href="#">Gallery</a>
+      <a href="#">Contact</a>
+    </nav>
+    <button class="btn">Book Now</button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Experience Luxury & Comfort</h1>
+      <p>Welcome to Royal Stay – Where Elegance Meets Hospitality</p>
+      <button class="hero-btn">Explore Rooms</button>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about">
+    <h2>About Our Hotel</h2>
+    <p>
+      Royal Stay offers world-class luxury rooms, fine dining, spa services,
+      swimming pool, and breathtaking city views. We ensure a memorable
+      and comfortable stay for every guest.
+    </p>
+  </section>
+
+  <!-- ROOMS -->
+  <section class="rooms">
+    <h2>Our Rooms</h2>
+    <div class="room-cards">
+      <div class="card">
+        <h3>Deluxe Room</h3>
+        <p>Spacious room with modern amenities and beautiful city view.</p>
+      </div>
+
+      <div class="card">
+        <h3>Suite Room</h3>
+        <p>Premium suite with private balcony and luxury services.</p>
+      </div>
+
+      <div class="card">
+        <h3>Family Room</h3>
+        <p>Perfect for families with comfortable and cozy interiors.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Royal Stay Hotel | All Rights Reserved</p>
+  </footer>
+
+</body>
 </html>
